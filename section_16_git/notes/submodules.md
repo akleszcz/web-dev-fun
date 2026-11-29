@@ -35,6 +35,7 @@ The parent reports the untracked `examples/` directory, for example:
 ?? section_16_git/examples/
 ```
 
+> **Note:** `git status --short` uses a compact status format. The two `?` characters indicate that the path is untracked by the parent repository.
 
 ## Stage the nested repository
 
