@@ -35,7 +35,6 @@ The parent reports the directory as untracked, for example:
 ?? section_16_git/examples/
 ```
 
-The parent has not yet recorded the nested repository. “Not ignored” does not mean “tracked.”
 
 ## Stage the nested repository
 
@@ -51,13 +50,13 @@ Git warns that this is an embedded repository. It stages a **gitlink**: a pointe
 git ls-files --stage section_16_git/examples
 ```
 
-The mode is `160000`, which identifies a gitlink. If you only staged it to inspect the result, unstage it with:
+The mode is `160000`, which identifies a gitlink.
+
+Since you only staged it to inspect the result, unstage it with:
 
 ```sh
 git reset -- section_16_git/examples
 ```
-
-The directory remains on disk and returns to being an untracked embedded repository in the parent's status.
 
 ## Why a gitlink alone is not a useful shared dependency
 
