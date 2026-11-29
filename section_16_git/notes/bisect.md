@@ -89,6 +89,8 @@ git bisect reset
 
 > **Note:** If the change is in or near a skipped commit, Git may not be able to identify one exact culprit.
 
+> **Candidate after a skip:** Git does not simply move to the next commit in history or choose the next exact midpoint. The main [`git bisect` manual](https://git-scm.com/docs/git-bisect) does not specify the selection algorithm. Git's [technical bisect notes](https://git-scm.com/docs/git-bisect-lk2009) and [current implementation](https://github.com/git/git/blob/master/bisect.c) describe a ranked candidate list; when its top candidate was skipped, Git filters skipped commits and uses a biased pseudo-random choice among the remaining candidates. The current PRNG is deterministic from the candidate count, but the exact selection is an implementation detail, so don't rely on a particular next commit.
+
 The shell checker returns `125` if `npm ci` fails or if the package cannot be loaded, because those failures do not prove the behavior is broken. It returns `1` when the package loads but the function throws or returns the wrong subtotal. This distinction matters: a missing dependency, a broken build, and a genuine behavioral regression are different outcomes.
 
 In the generated history, the unavailable lodash version is intentional: `package.json` asks for `99.99.99-demo-missing`, while `package-lock.json` still records the working version. `npm ci` rejects the mismatch, so the checker exits `125` and Git skips step 7. The following commit restores the manifest, allowing the rest of the automatic search to continue.
