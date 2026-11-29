@@ -1,6 +1,25 @@
 # Nested Git repositories and gitlinks
 
-The `section_16_git/examples/` directory is a small Git repository inside `web-dev-fun`. It has its own commit and is deliberately not ignored by the parent repo.
+## Create the example repository
+
+From the root of `web-dev-fun`, run these commands to create the nested repository. They assume `section_16_git/examples/` does not already exist:
+
+```sh
+mkdir -p section_16_git/examples
+cat > section_16_git/examples/README.md <<'EOF'
+# Nested repository demo
+
+This directory is its own Git repository, separate from `web-dev-fun`. Its parent repository does not track this file as ordinary content.
+EOF
+
+git -C section_16_git/examples init -b main
+git -C section_16_git/examples config user.name "Git Tech Talk Demo"
+git -C section_16_git/examples config user.email "git-demo@example.invalid"
+git -C section_16_git/examples add README.md
+git -C section_16_git/examples commit -m "Create nested repository demo"
+```
+
+This creates a child-repository commit. It does not stage anything in the parent repository.
 
 ## Before staging it in the parent
 
