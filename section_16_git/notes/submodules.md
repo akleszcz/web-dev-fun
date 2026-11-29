@@ -2,24 +2,24 @@
 
 ## Create the example repository
 
-From the root of `web-dev-fun`, run these commands to create the nested repository. They assume `section_16_git/examples/` does not already exist:
+From the root of `web-dev-fun`, run these commands to create the nested repository. They assume `section_16_git/examples/nested-repo/` does not already exist:
 
 ```sh
-mkdir -p section_16_git/examples
-cat > section_16_git/examples/README.md <<'EOF'
+mkdir -p section_16_git/examples/nested-repo
+cat > section_16_git/examples/nested-repo/README.md <<'EOF'
 # Nested repository demo
 
 This directory is its own Git repository, separate from `web-dev-fun`. Its parent repository does not track this file as ordinary content.
 EOF
 
-git -C section_16_git/examples init -b main
-git -C section_16_git/examples config user.name "Git Tech Talk Demo"
-git -C section_16_git/examples config user.email "git-demo@example.invalid"
-git -C section_16_git/examples add README.md
-git -C section_16_git/examples commit -m "Create nested repository demo"
+git -C section_16_git/examples/nested-repo init -b main
+git -C section_16_git/examples/nested-repo config user.name "Git Tech Talk Demo"
+git -C section_16_git/examples/nested-repo config user.email "git-demo@example.invalid"
+git -C section_16_git/examples/nested-repo add README.md
+git -C section_16_git/examples/nested-repo commit -m "Create nested repository demo"
 ```
 
-This creates a child-repository commit. It does not stage anything in the parent repository.
+> **Note:** `git -C <path> <command>` runs the Git command as if you had changed into `<path>` first, without changing your shell's current directory. Here, it makes the `init`, `config`, `add`, and `commit` commands apply to the nested repository.
 
 ## Before staging it in the parent
 
@@ -29,7 +29,7 @@ From the root of `web-dev-fun`, run:
 git status --short
 ```
 
-The parent reports the directory as untracked, for example:
+The parent reports the untracked `examples/` directory, for example:
 
 ```text
 ?? section_16_git/examples/
@@ -41,13 +41,13 @@ The parent reports the directory as untracked, for example:
 Run:
 
 ```sh
-git add section_16_git/examples
+git add section_16_git/examples/nested-repo
 ```
 
 Git warns that this is an embedded repository. It stages a **gitlink**: a pointer to the nested repository's current commit, rather than its files and history as ordinary parent-repository content. Inspect the staged entry with:
 
 ```sh
-git ls-files --stage section_16_git/examples
+git ls-files --stage section_16_git/examples/nested-repo
 ```
 
 The mode is `160000`, which identifies a gitlink.
@@ -55,7 +55,7 @@ The mode is `160000`, which identifies a gitlink.
 Since you only staged it to inspect the result, unstage it with:
 
 ```sh
-git reset -- section_16_git/examples
+git reset -- section_16_git/examples/nested-repo
 ```
 
 ## Why a gitlink alone is not a useful shared dependency
