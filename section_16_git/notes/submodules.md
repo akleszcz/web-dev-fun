@@ -1,4 +1,4 @@
-# Nested Git repositories and gitlinks
+# Nested repositories and submodules
 
 ## Create the example repository
 
