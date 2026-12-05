@@ -45,13 +45,36 @@ Run:
 git add section_16_git/examples/nested-repo
 ```
 
-Git warns that this is an embedded repository. It stages a **gitlink**: a pointer to the nested repository's current commit, rather than its files and history as ordinary parent-repository content. Inspect the staged entry with:
+Git warns that this is an embedded repository. It stages a **gitlink**: an index entry containing the nested repository's current commit ID. The parent records which commit it expects the nested repository to be checked out at; it does not store the nested repository's files or history as ordinary parent-repository content.
+
+Inspect the staged entry with:
 
 ```sh
 git ls-files --stage section_16_git/examples/nested-repo
 ```
 
-The mode is `160000`, which identifies a gitlink.
+`git ls-files --stage` shows entries from the index (staging area), including each entry's mode, object ID, and stage number. Its output has this form:
+
+```text
+<mode> <object-id> <stage> <path>
+```
+
+For this example, the mode is `160000`, the object ID is the nested repository's commit, and the stage is normally `0`:
+
+```text
+160000 <child-commit-id> 0 section_16_git/examples/nested-repo
+```
+
+Common index modes are:
+
+| Mode | Meaning |
+| --- | --- |
+| `100644` | Regular, non-executable file |
+| `100755` | Executable file |
+| `120000` | Symbolic link |
+| `160000` | Gitlink to a commit in a nested repository/submodule |
+
+Directories are not normally separate index entries; Git records their files. The stage number is usually `0`. During a merge conflict, the index can hold stages `1` (common ancestor), `2` (ours), and `3` (theirs) for a path. See the [`git ls-files` documentation](https://git-scm.com/docs/git-ls-files) for its output format and options.
 
 Since you only staged it to inspect the result, unstage it with:
 
@@ -61,7 +84,7 @@ git reset -- section_16_git/examples/nested-repo
 
 ## Why a gitlink alone is not a useful shared dependency
 
-A gitlink records the child commit ID, but the parent does not contain the child repository's objects or a URL from which to fetch them. A clone of the parent therefore cannot retrieve the nested repository's content from that pointer alone.
+A gitlink records the child commit ID, but the parent does not contain the child repository's objects or a URL from which to fetch them. A clone of the parent therefore cannot retrieve the nested repository's content from that pointer alone. Git's [submodule overview](https://git-scm.com/docs/gitsubmodules) describes the gitlink as the commit the superproject expects the submodule to be at.
 
 A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example with `git clone --recurse-submodules <parent-url>` or, after cloning, `git submodule update --init --recursive`. The URL must be accessible to the people who need to clone it.
 
