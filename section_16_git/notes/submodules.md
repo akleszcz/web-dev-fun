@@ -45,7 +45,7 @@ Run:
 git add section_16_git/examples/nested-repo
 ```
 
-Git warns that this is an embedded repository. It stages a **gitlink**: an index entry containing the nested repository's current commit ID. The parent records which commit it expects the nested repository to be checked out at; it does not store the nested repository's files or history as ordinary parent-repository content.
+Git warns that this is an embedded repository. `git add` puts a special entry in the parent index with mode `160000` and the nested repository's current commit ID. Git calls this kind of tree/index entry a **gitlink**. When committed, the entry is written to the parent tree. The parent records which commit it expects the nested repository to be checked out at; it does not store the nested repository's files or history as ordinary parent-repository content.
 
 Inspect the staged entry with:
 
