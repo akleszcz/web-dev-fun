@@ -30,6 +30,14 @@ git bisect bad known-bad
 git bisect good known-good
 ```
 
+Both forms accept valid Git revision identifiers, such as branch or tag names, commit hashes, and relative refs. With the shortened form, pass the bad revision to `git bisect start` first, followed by the known-good revision(s). For example:
+
+```sh
+git bisect start HEAD HEAD~4
+```
+
+This is shorthand for starting the session and marking each endpoint separately.
+
 At each commit Git checks out, install its dependencies:
 
 ```sh
