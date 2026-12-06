@@ -20,23 +20,26 @@ The behavior checker uses the `.cjs` extension to make its CommonJS format expli
 
 ## Manual bisect
 
-Start from the generated repo and save the path to the checker before bisect starts changing the checked-out commit:
+From the generated repo, save the path to the checker before bisect starts changing the checked-out commit:
 
 ```sh
 cd section_16_git/demos/bisect-npm
 CHECKER="$(cd ../../.. && pwd)/section_16_git/scripts/bisect-npm/assert-demo.cjs"
+```
+
+Start the session and mark the known bad and good commits. This example uses the `known-bad` and `known-good` tags:
+
+```sh
 git bisect start
 git bisect bad known-bad
 git bisect good known-good
 ```
 
-Both forms accept valid Git revision identifiers, such as branch or tag names, commit hashes, and relative refs. With the shortened form, pass the bad revision to `git bisect start` first, followed by the known-good revision(s). For example:
+Instead of marking the endpoints separately, you can pass them to `git bisect start` together. The bad revision comes first, followed by one or more known-good revisions. Both this shorthand and the separate `git bisect bad` / `git bisect good` commands accept valid Git revision identifiers, such as branch or tag names, commit hashes, and relative refs. For example, if `HEAD` is bad and `HEAD~4` is good:
 
 ```sh
 git bisect start HEAD HEAD~4
 ```
-
-This is shorthand for starting the session and marking each endpoint separately.
 
 At each commit Git checks out, install its dependencies:
 
