@@ -65,7 +65,15 @@ git reset -- section_16_git/examples/nested-repo
 
 A gitlink records the child commit ID, but the parent does not contain the child repository's objects or a URL from which to fetch them. A clone of the parent therefore cannot retrieve the nested repository's content from that pointer alone. Git's [submodule overview](https://git-scm.com/docs/gitsubmodules) describes the gitlink as the commit the superproject expects the submodule to be at.
 
-A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example with `git clone --recurse-submodules <parent-url>` or, after cloning, `git submodule update --init --recursive`. The URL must be accessible to the people who need to clone it.
+A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example with:
+```
+git clone --recurse-submodules <parent-url>
+```
+or, after cloning:
+```
+git submodule update --init --recursive
+```
+The URL must be accessible to the people who need to clone it.
 
 ## Add an existing repository as a submodule
 
