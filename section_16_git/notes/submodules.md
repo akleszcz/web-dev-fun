@@ -87,3 +87,37 @@ git reset -- section_16_git/examples/nested-repo
 A gitlink records the child commit ID, but the parent does not contain the child repository's objects or a URL from which to fetch them. A clone of the parent therefore cannot retrieve the nested repository's content from that pointer alone. Git's [submodule overview](https://git-scm.com/docs/gitsubmodules) describes the gitlink as the commit the superproject expects the submodule to be at.
 
 A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example with `git clone --recurse-submodules <parent-url>` or, after cloning, `git submodule update --init --recursive`. The URL must be accessible to the people who need to clone it.
+
+## Add an existing repository as a submodule
+
+From the root of `web-dev-fun`, add the public `git-demo-submodule` repository at a path under `section_16_git/examples/`:
+
+```sh
+git submodule add git@github.com:annakleszcz/git-demo-submodule.git section_16_git/examples/submodule-playground
+```
+
+The SSH URL works if GitHub SSH authentication is configured. For a public repository, its HTTPS URL can be used instead:
+
+```sh
+git submodule add https://github.com/annakleszcz/git-demo-submodule.git section_16_git/examples/submodule-playground
+```
+
+`git submodule add` clones the child repository into the requested path and stages the parent-repository changes: `.gitmodules` and a gitlink at `section_16_git/examples/submodule-playground`. Check the parent repository's status with:
+
+```sh
+git status --short
+```
+
+To see the submodule's current commit and whether its checkout matches the parent repository's recorded commit, run:
+
+```sh
+git submodule status -- section_16_git/examples/submodule-playground
+```
+
+To inspect the exact gitlink staged in the parent index, run:
+
+```sh
+git ls-files --stage -- section_16_git/examples/submodule-playground
+```
+
+The output includes mode `160000` and the commit ID that the parent will record when committed. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
