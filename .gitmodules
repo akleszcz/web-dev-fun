@@ -1,0 +1,3 @@
+[submodule "section_16_git/examples/submodule-playground"]
+	path = section_16_git/examples/submodule-playground
+	url = git@github.com:annakleszcz/git-demo-submodule.git
