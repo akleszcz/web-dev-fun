@@ -55,7 +55,7 @@ Inspect the staged entry with:
 git ls-files --stage section_16_git/examples/nested-repo
 ```
 
-`git ls-files --stage` shows the gitlink from the parent index. The [command reference](git-ls-files-and-tree.md) explains the output fields and the meaning of mode `160000`.
+`git ls-files --stage` shows the gitlink from the parent index. The [command reference](git-ls-files-and-tree.md) explains the output fields.
 
 Since you only staged it to inspect the result, unstage it with:
 
