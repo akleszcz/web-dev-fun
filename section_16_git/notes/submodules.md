@@ -71,56 +71,32 @@ A proper submodule includes the gitlink and a `.gitmodules` entry with the submo
 
 ## Add an existing repository as a submodule
 
-From the root of `web-dev-fun`, add the public `git-demo-submodule` repository at a path under `section_16_git/examples/`:
+From the root of `web-dev-fun`, add the public `git-demo-submodule` repository:
 
 ```sh
 git submodule add git@github.com:annakleszcz/git-demo-submodule.git section_16_git/examples/git-demo-submodule
 ```
 
-The SSH URL works if GitHub SSH authentication is configured. For a public repository, its HTTPS URL can be used instead:
+The SSH URL requires GitHub SSH authentication. Since the repository is public, you can use its HTTPS URL instead if needed: `https://github.com/annakleszcz/git-demo-submodule.git`.
 
-```sh
-git submodule add https://github.com/annakleszcz/git-demo-submodule.git section_16_git/examples/git-demo-submodule
-```
+The optional path is the destination relative to the parent repository. Its final component names the checkout directory; by default, Git uses the full path as the submodule's logical name in `.gitmodules`. If you omit the path, Git derives the directory name from the repository URL and places it in the current directory. `git submodule add` clones the repository and stages a gitlink plus the `.gitmodules` entry.
 
-The optional path is the complete destination path, relative to the parent repository. Here the checkout directory is `section_16_git/examples/git-demo-submodule`: the source repository's name remains the final path segment, while the parent path places it under `section_16_git/examples/`. If a different final directory name is desired, include that name explicitly, for example:
-
-```sh
-git submodule add git@github.com:annakleszcz/git-demo-submodule.git section_16_git/examples/submodule-playground
-```
-
-If the path is omitted, Git derives the directory name from the repository URL. Run from the root of `web-dev-fun`, this would create `git-demo-submodule/` at the root:
-
-```sh
-git submodule add git@github.com:annakleszcz/git-demo-submodule.git
-```
-
-The path also serves as the submodule's logical name by default. If added at the current path from scratch, `.gitmodules` would use `section_16_git/examples/git-demo-submodule` as the section name and path, while the URL still contains `git-demo-submodule.git`:
-
-```ini
-[submodule "section_16_git/examples/git-demo-submodule"]
-    path = section_16_git/examples/git-demo-submodule
-    url = git@github.com:annakleszcz/git-demo-submodule.git
-```
-
-In this working example, the submodule was first added at `section_16_git/examples/submodule-playground` and then moved with `git mv` to `section_16_git/examples/git-demo-submodule`. Git updated the `.gitmodules` path but kept the original logical name, so the current section name remains `section_16_git/examples/submodule-playground`. This is allowed: the logical name and path are separate values.
-
-`git submodule add` clones the child repository into the destination path and stages the parent-repository changes: `.gitmodules` and a gitlink at `section_16_git/examples/git-demo-submodule`. Check the parent repository's status with:
+Check the parent repository's status with:
 
 ```sh
 git status --short
 ```
 
-To see the submodule's current commit and whether its checkout matches the parent repository's recorded commit, run:
+To see the checked-out commit and whether it matches the parent repository's pin, run:
 
 ```sh
 git submodule status -- section_16_git/examples/git-demo-submodule
 ```
 
-To inspect the exact gitlink staged in the parent index, run:
+To inspect the gitlink and commit ID recorded in the parent index, run:
 
 ```sh
 git ls-files --stage -- section_16_git/examples/git-demo-submodule
 ```
 
-The output includes mode `160000` and the commit ID currently recorded in the parent index. If a submodule update is staged, this is the commit ID the next parent commit will pin. To compare it with the pin in the current parent commit, use `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`. See the [command reference](git-ls-files-and-tree.md) for how to read both outputs. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
+The output includes mode `160000` and the commit ID currently recorded in the parent index. If a different submodule commit is staged, that is the pin the next parent commit will record. Compare it with the pin in the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`; see the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
