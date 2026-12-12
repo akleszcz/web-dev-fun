@@ -56,13 +56,13 @@ For a committed submodule, the output has this form:
 
 Here `160000` is the mode, `commit` is the entry type, and the object ID is the commit the parent records for that submodule. For a regular file, the type is `blob`; directories are represented by `tree` entries. The [`git ls-tree` documentation](https://git-scm.com/docs/git-ls-tree) describes its output and options.
 
-An object ID shown by `git ls-tree` can identify a **tree object** as well as a blob or commit. For example, this entry says that `section_16_git/notes` is represented by a tree object with ID `65ee0867d647ff24e6b8579768c14555d94bf554` in the inspected `HEAD`:
+An object ID shown by `git ls-tree` can identify a **tree object** as well as a blob or commit. An earlier inspection of the notes directory produced this entry:
 
 ```text
 040000 tree 65ee0867d647ff24e6b8579768c14555d94bf554    section_16_git/notes
 ```
 
-You can inspect that tree's entries with `git ls-tree 65ee0867d647ff24e6b8579768c14555d94bf554` or `git ls-tree HEAD:section_16_git/notes`. By comparison, the gitlink example's object ID `f15921a54200a340c7b52905e7d6fb90cf031920` identifies the submodule commit. These IDs are examples from the repository at the time these notes were written; edits and new commits can produce different IDs.
+At that point, `65ee0867d647ff24e6b8579768c14555d94bf554` identified the tree object for `section_16_git/notes`. You can inspect a tree by its ID with `git ls-tree 65ee0867d647ff24e6b8579768c14555d94bf554`, or inspect the current notes tree with `git ls-tree HEAD:section_16_git/notes`. By comparison, the gitlink example's object ID `f15921a54200a340c7b52905e7d6fb90cf031920` identifies the submodule commit. These IDs are illustrative examples, not fixed values; edits and new commits can produce different IDs.
 
 ## Compare the two
 

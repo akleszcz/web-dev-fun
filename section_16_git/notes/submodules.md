@@ -29,11 +29,13 @@ From the root of `web-dev-fun`, run:
 git status --short
 ```
 
-The parent reports the untracked `examples/` directory, for example:
+The parent reports the nested repository directory as untracked. Because this repository already tracks the sibling submodule under `examples/`, the status output is:
 
 ```text
-?? section_16_git/examples/
+?? section_16_git/examples/nested-repo/
 ```
+
+If the parent has no tracked paths under `examples/`, Git may instead summarize the untracked directory as `?? section_16_git/examples/`.
 
 > **Note:** `git status --short` uses a compact status format. The two `?` characters indicate that the path is untracked by the parent repository.
 
@@ -121,4 +123,4 @@ To inspect the exact gitlink staged in the parent index, run:
 git ls-files --stage -- section_16_git/examples/git-demo-submodule
 ```
 
-The output includes mode `160000` and the commit ID that the parent will record when committed. To compare it with the pin in the current parent commit, use `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`. See the [command reference](git-ls-files-and-tree.md) for how to read both outputs. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
+The output includes mode `160000` and the commit ID currently recorded in the parent index. If a submodule update is staged, this is the commit ID the next parent commit will pin. To compare it with the pin in the current parent commit, use `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`. See the [command reference](git-ls-files-and-tree.md) for how to read both outputs. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
