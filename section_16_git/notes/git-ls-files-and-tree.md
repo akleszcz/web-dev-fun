@@ -42,7 +42,7 @@ Directories are not normally separate index entries; Git records their files. Se
 
 ## `git ls-tree`
 
-Use `git ls-tree` to inspect entries in a tree object. `HEAD` means the current commit; another revision identifier can be used instead:
+Use `git ls-tree` to inspect entries in a tree object:
 
 ```sh
 git ls-tree HEAD -- section_16_git/examples/git-demo-submodule
@@ -65,4 +65,6 @@ git ls-files --stage -- section_16_git/examples/git-demo-submodule
 git ls-tree HEAD -- section_16_git/examples/git-demo-submodule
 ```
 
-When the parent working tree is clean, both commands show the same submodule commit ID. `--stage` means “show the index entry's metadata”; it does not mean “show only pending staged changes.”
+When the parent working tree is clean, both commands show the same submodule commit ID.
+
+Note that `--stage` means "show the index entry's metadata"; it does not mean “show only pending staged changes.”
