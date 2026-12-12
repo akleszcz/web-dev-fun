@@ -45,7 +45,7 @@ Run:
 git add section_16_git/examples/nested-repo
 ```
 
-Git warns that this is an embedded repository. `git add` puts a special entry in the parent index with mode `160000` and the nested repository's current commit ID. Git calls this kind of tree/index entry a **gitlink**. When committed, the entry is written to the parent tree. The parent records which commit it expects the nested repository to be checked out at; it does not store the nested repository's files or history as ordinary parent-repository content.
+Git warns that this is an embedded repository. The parent index gets a gitlink (mode `160000`) pointing to the nested repository's current commit. When committed, the gitlink is written to the parent tree; the parent records the expected child commit, not the nested repository's files or history as ordinary parent-repository content. See [Inspect the index and trees with `git ls-files` and `git ls-tree`](git-ls-files-and-ls-tree.md) for how to inspect the gitlink.
 
 Inspect the staged entry with:
 
@@ -53,28 +53,7 @@ Inspect the staged entry with:
 git ls-files --stage section_16_git/examples/nested-repo
 ```
 
-`git ls-files --stage` shows entries from the index (staging area), including each entry's mode, object ID, and stage number. Its output has this form:
-
-```text
-<mode> <object-id> <stage> <path>
-```
-
-For this example, the mode is `160000`, the object ID is the nested repository's commit, and the stage is normally `0`:
-
-```text
-160000 <child-commit-id> 0 section_16_git/examples/nested-repo
-```
-
-Common index modes are:
-
-| Mode | Meaning |
-| --- | --- |
-| `100644` | Regular, non-executable file |
-| `100755` | Executable file |
-| `120000` | Symbolic link |
-| `160000` | Gitlink to a commit in a nested repository/submodule |
-
-Directories are not normally separate index entries; Git records their files. The stage number is usually `0`. During a merge conflict, the index can hold stages `1` (common ancestor), `2` (ours), and `3` (theirs) for a path. See the [`git ls-files` documentation](https://git-scm.com/docs/git-ls-files) for its output format and options.
+`git ls-files --stage` shows the gitlink from the parent index. The [command reference](git-ls-files-and-ls-tree.md) explains the output fields and the meaning of mode `160000`.
 
 Since you only staged it to inspect the result, unstage it with:
 
@@ -142,4 +121,4 @@ To inspect the exact gitlink staged in the parent index, run:
 git ls-files --stage -- section_16_git/examples/git-demo-submodule
 ```
 
-The output includes mode `160000` and the commit ID that the parent will record when committed. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
+The output includes mode `160000` and the commit ID that the parent will record when committed. To compare it with the pin in the current parent commit, use `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`. See the [command reference](git-ls-files-and-ls-tree.md) for how to read both outputs. A submodule commit is pinned by the parent gitlink; the parent does not track the child's files as ordinary files.
