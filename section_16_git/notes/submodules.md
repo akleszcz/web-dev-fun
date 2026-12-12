@@ -29,13 +29,11 @@ From the root of `web-dev-fun`, run:
 git status --short
 ```
 
-The parent reports the nested repository directory as untracked. Because this repository already tracks the sibling submodule under `examples/`, the status output is:
+The parent reports the untracked `examples/` directory:
 
 ```text
-?? section_16_git/examples/nested-repo/
+?? section_16_git/examples/
 ```
-
-If the parent has no tracked paths under `examples/`, Git may instead summarize the untracked directory as `?? section_16_git/examples/`.
 
 > **Note:** `git status --short` uses a compact status format. The two `?` characters indicate that the path is untracked by the parent repository.
 
