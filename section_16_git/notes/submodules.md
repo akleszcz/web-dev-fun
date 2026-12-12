@@ -90,6 +90,8 @@ The SSH URL requires GitHub SSH authentication. Since the repository is public, 
 
 The optional path is the destination relative to the parent repository. Its final component names the checkout directory; by default, Git uses the full path as the submodule's logical name in `.gitmodules`. If you omit the path, Git derives the directory name from the repository URL and places it in the current directory. `git submodule add` clones the repository and stages a gitlink plus the `.gitmodules` entry.
 
+> **Note:** Unless you specify a branch with `-b <branch>`, adding a submodule starts it at the tip of the remote's default branch (remote `HEAD`) available when Git clones it. The parent then pins that exact commit in its gitlink; later commits on the branch do not update the submodule automatically. See [`git submodule add`](https://git-scm.com/docs/git-submodule).
+
 > **Note:** In a submodule checkout, `<submodule-path>/.git` is a text file pointing to the submodule's Git directory, normally under the parent's `.git/modules/`. You can inspect it with `cat section_16_git/examples/git-demo-submodule/.git`. VS Code hides `.git` entries in the Explorer by default; to reveal the file, open Settings (`Code` → `Preferences` → `Settings` on macOS), search for `files.exclude`, and remove or disable the `**/.git` pattern. This only changes whether the entry is shown in the Explorer.
 
 Check the parent repository's status with:
