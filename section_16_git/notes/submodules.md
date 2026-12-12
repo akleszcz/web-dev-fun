@@ -73,6 +73,9 @@ or, after cloning:
 ```
 git submodule update --init --recursive
 ```
+
+In `git clone`, `--recurse-submodules` initializes and clones the submodules, checking them out at the commits recorded by the parent, including nested submodules. For an existing clone, `git submodule update --init --recursive` does the corresponding setup: `--init` initializes uninitialized submodules, and `--recursive` also updates submodules nested inside them. Git documents the clone option as equivalent to running the update command after cloning ([`git clone`](https://git-scm.com/docs/git-clone), [`git submodule`](https://git-scm.com/docs/git-submodule)).
+
 The URL must be accessible to the people who need to clone it.
 
 ## Add an existing repository as a submodule
