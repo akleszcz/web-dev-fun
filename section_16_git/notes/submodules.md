@@ -114,7 +114,7 @@ git ls-files --stage -- section_16_git/examples/git-demo-submodule
 
 The output includes mode `160000` and the commit ID currently recorded in the parent index. If a different submodule commit is staged, that is the pin the next parent commit will record. Compare it with the pin in the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`; see the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
 
-## Remove a submodule
+## Remove a submodule and reset the demo
 
 From the root of `web-dev-fun`, remove the submodule from the parent repository with:
 
@@ -122,4 +122,18 @@ From the root of `web-dev-fun`, remove the submodule from the parent repository 
 git rm -- section_16_git/examples/git-demo-submodule
 ```
 
-This stages removal of the gitlink and its `.gitmodules` entry and removes the submodule's working directory. Commit the parent-repository change to record the removal. The child repository on GitHub is unaffected; Git also keeps its local repository data under the parent's `.git/modules/` so earlier parent commits can still check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
+This stages removal of the gitlink and its `.gitmodules` entry and removes the submodule's working directory. Commit the parent-repository change to record the removal:
+
+```sh
+git commit -m "Remove demo submodule"
+```
+
+This does not delete the child repository on GitHub. Git keeps the submodule's local repository data under the parent's `.git/modules/`, so earlier parent commits can still check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
+
+To repeat the add demo from a completely fresh local checkout, also remove that cached Git directory after removing the submodule from the parent:
+
+```sh
+rm -rf .git/modules/section_16_git/examples/git-demo-submodule
+```
+
+This is the module name created by the `git submodule add` command above. Remove only this directory, not the entire `.git/modules/` directory. This deletes the local submodule history and data; the next `git submodule add` will clone it again from GitHub. Preserve or push any child-repository commits you want to keep before clearing the cache.
