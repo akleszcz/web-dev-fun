@@ -141,6 +141,8 @@ git switch --detach <commit-that-has-the-submodule>
 git submodule update --init -- section_16_git/examples/git-demo-submodule
 ```
 
+`git switch --detach` checks out that commit without attaching `HEAD` to a branch. See [Git checkout, switch, and restore](git-checkout-switch-restore.md) for how `git switch` compares with `git checkout`.
+
 The earlier parent commit contains the gitlink and `.gitmodules` entry. Since `git rm` did not clear the submodule's Git directory, Git can reuse its local data to check out the pinned child commit. After the demo, remove the local working copy while keeping that data, then return to the branch with the removal commit:
 
 ```sh
