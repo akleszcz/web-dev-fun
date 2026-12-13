@@ -18,7 +18,14 @@ git checkout --detach <commit>
 git switch --detach <commit>
 ```
 
-`git checkout <commit>` also detaches `HEAD` when given a commit directly. `git switch` requires `--detach` to do that, making the intent explicit. In detached `HEAD` state, `HEAD` points directly to the commit instead of to a branch. If you make a commit and want to keep it, create a branch before switching away.
+When given a commit directly, `git checkout <commit>` already detaches `HEAD`, so `--detach` is redundant in the examples above; it makes the intent explicit. The option matters when the argument names a branch:
+
+```sh
+git checkout main             # HEAD attaches to the main branch
+git checkout --detach main    # HEAD points to main's current commit, not the branch
+```
+
+`git switch` has the same distinction between `git switch main` and `git switch --detach main`. In detached `HEAD` state, new commits do not move `main`. If you switch away without creating a branch, Git can usually help you find the commit in the reflog for a while, but an unreferenced commit may eventually be garbage-collected. Create a branch before switching away if you want to keep the commit long term.
 
 ## Restore files
 
