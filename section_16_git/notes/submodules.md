@@ -113,3 +113,13 @@ git ls-files --stage -- section_16_git/examples/git-demo-submodule
 ```
 
 The output includes mode `160000` and the commit ID currently recorded in the parent index. If a different submodule commit is staged, that is the pin the next parent commit will record. Compare it with the pin in the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`; see the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
+
+## Remove a submodule
+
+From the root of `web-dev-fun`, remove the submodule from the parent repository with:
+
+```sh
+git rm -- section_16_git/examples/git-demo-submodule
+```
+
+This stages removal of the gitlink and its `.gitmodules` entry and removes the submodule's working directory. Commit the parent-repository change to record the removal. The child repository on GitHub is unaffected; Git also keeps its local repository data under the parent's `.git/modules/` so earlier parent commits can still check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
