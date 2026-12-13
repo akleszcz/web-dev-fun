@@ -128,7 +128,9 @@ This stages removal of the gitlink and its `.gitmodules` entry and removes the s
 git commit -m "Remove demo submodule"
 ```
 
-This does not delete the child repository on GitHub. Git keeps the submodule's local repository data under the parent's `.git/modules/`, so earlier parent commits can still check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
+`git rm` changes only the parent repository; it does not delete the child repository on GitHub.
+
+Separately, Git retains the child's local Git data under the parent's `.git/modules/`, allowing earlier parent commits to check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
 
 To repeat the add demo from a completely fresh local checkout, also remove that cached Git directory after removing the submodule from the parent:
 
@@ -136,4 +138,4 @@ To repeat the add demo from a completely fresh local checkout, also remove that 
 rm -rf .git/modules/section_16_git/examples/git-demo-submodule
 ```
 
-This is the module name created by the `git submodule add` command above. Remove only this directory, not the entire `.git/modules/` directory. This deletes the local submodule history and data; the next `git submodule add` will clone it again from GitHub. Preserve or push any child-repository commits you want to keep before clearing the cache.
+This is the module name created by the `git submodule add` command above. Remove only this directory, not the entire `.git/modules/` directory. This deletes the local submodule history and data; the next `git submodule add` will clone it again from GitHub.
