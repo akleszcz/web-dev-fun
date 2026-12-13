@@ -132,6 +132,22 @@ git commit -m "Remove demo submodule"
 
 Separately, Git retains the child's local Git data under the parent's `.git/modules/`, allowing earlier parent commits to check it out. See Git's [submodule removal documentation](https://git-scm.com/docs/gitsubmodules#_removing_a_submodule).
 
+### Check out an earlier parent commit that has the submodule
+
+After committing the removal, use `git log --oneline -- section_16_git/examples/git-demo-submodule` to find an earlier parent commit that still contains the submodule. Check it out and update the submodule:
+
+```sh
+git switch --detach <commit-that-has-the-submodule>
+git submodule update --init -- section_16_git/examples/git-demo-submodule
+```
+
+The earlier parent commit contains the gitlink and `.gitmodules` entry. Since `git rm` did not clear the submodule's Git directory, Git can reuse its local data to check out the pinned child commit. After the demo, remove the local working copy while keeping that data, then return to the branch with the removal commit:
+
+```sh
+git submodule deinit -- section_16_git/examples/git-demo-submodule
+git switch -
+```
+
 To repeat the add demo from a completely fresh local checkout, also remove that cached Git directory after removing the submodule from the parent:
 
 ```sh
