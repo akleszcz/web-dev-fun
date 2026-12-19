@@ -145,7 +145,7 @@ By default, `git push` does not recurse into submodules. Setting `push.recurseSu
 
 The parent commit is now on GitHub, and its gitlink points to the new submodule commit. Follow the submodule commit link in the parent repository: because that child commit was not pushed, GitHub cannot find it in the submodule repository and shows it as unavailable. A clone of this parent branch also cannot fetch the pinned submodule commit.
 
-Use a parent branch that is allowed to be pushed, and do not merge this demo branch. To clean up after the demo, switch back to the parent branch you started from, remove the temporary parent branch from GitHub, and restore the submodule to the commit recorded there:
+To clean up after the demo, switch back to the parent branch you started from, remove the temporary parent branch from GitHub, and restore the submodule to the commit recorded there:
 
 ```sh
 git switch <original-parent-branch>
