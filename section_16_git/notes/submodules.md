@@ -114,6 +114,50 @@ git ls-files --stage -- section_16_git/examples/git-demo-submodule
 
 The output includes mode `160000` and the commit ID currently recorded in the parent index. If a different submodule commit is staged, that is the pin the next parent commit will record. Compare it with the pin in the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`; see the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
 
+## Push a parent commit that points to an unpublished submodule commit
+
+This demo shows that the parent repository can record and publish a submodule commit that has not been pushed to the submodule's remote. Use temporary branches in both repositories so the demo does not change either `main` branch. Run the commands from the root of `web-dev-fun`.
+
+Create a temporary branch in the parent, then a separate branch in the submodule:
+
+```sh
+git switch -c demo/unpublished-submodule-commit
+git -C section_16_git/examples/git-demo-submodule switch -c demo/unpublished-commit
+```
+
+Make a small edit in the submodule and commit it there. For example:
+
+```sh
+printf '\nLocal-only commit for the unpublished-submodule demo.\n' >> section_16_git/examples/git-demo-submodule/README.md
+git -C section_16_git/examples/git-demo-submodule add README.md
+git -C section_16_git/examples/git-demo-submodule commit -m "Add unpublished demo commit"
+```
+
+Do not push the submodule branch. Back in the parent, `git status --short` should show that the submodule has a new commit. Stage and commit the updated gitlink, then push only the parent branch:
+
+```sh
+git add section_16_git/examples/git-demo-submodule
+git commit -m "Point submodule at unpublished commit"
+git push --no-recurse-submodules -u origin demo/unpublished-submodule-commit
+```
+
+The parent commit is now on GitHub, and its gitlink points to the new submodule commit. Follow the submodule commit link in the parent repository: because that child commit was not pushed, GitHub cannot find it in the submodule repository and shows it as unavailable. A clone of this parent branch also cannot fetch the pinned submodule commit. The parent push does not publish child repository commits; Git's [`git push` documentation](https://git-scm.com/docs/git-push) describes `--no-recurse-submodules` and the alternatives for checking or pushing submodule commits.
+
+Use a parent branch that is allowed to be pushed, and do not merge this demo branch. To clean up after the demo, switch back to the parent branch you started from, remove the temporary parent branch from GitHub, and restore the submodule to the commit recorded there:
+
+```sh
+git switch <original-parent-branch>
+git push origin --delete demo/unpublished-submodule-commit
+git submodule update --init -- section_16_git/examples/git-demo-submodule
+```
+
+Optionally delete the local branches after returning the submodule to the parent's pinned commit:
+
+```sh
+git branch -D demo/unpublished-submodule-commit
+git -C section_16_git/examples/git-demo-submodule branch -D demo/unpublished-commit
+```
+
 ## Remove a submodule and reset the demo
 
 From the root of `web-dev-fun`, remove the submodule from the parent repository with:
