@@ -116,7 +116,7 @@ The output includes mode `160000` and the commit ID currently recorded in the pa
 
 ## Push a parent commit that points to an unpublished submodule commit
 
-This demo shows that the parent repository can record and publish a submodule commit that has not been pushed to the submodule's remote. Use temporary branches in both repositories so the demo does not change either `main` branch. Run the commands from the root of `web-dev-fun`.
+This demo shows that the parent repository can record and publish a submodule commit that has not been pushed to the submodule's remote. Use temporary branches in both repositories so the demo does not change either `main` / `master` branch. Run the commands from the root of `web-dev-fun`.
 
 Create a temporary branch in the parent, then a separate branch in the submodule:
 

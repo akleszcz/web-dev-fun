@@ -11,6 +11,13 @@ git checkout main
 git switch main
 ```
 
+To create a branch and switch to it in one step, use `-c` (short for `--create`). The new branch starts at the current commit. The older `checkout` equivalent is `-b`:
+
+```sh
+git switch -c demo-branch
+git checkout -b demo-branch
+```
+
 To inspect a particular commit without switching to a branch, use detached mode:
 
 ```sh
