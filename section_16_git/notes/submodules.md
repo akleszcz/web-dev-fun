@@ -1,5 +1,7 @@
 # Nested repositories and submodules
 
+The shell commands use POSIX syntax. On Windows, run them in Git Bash or WSL.
+
 ## Create the example repository
 
 From the root of `web-dev-fun`, run these commands to create the nested repository. They assume `section_16_git/examples/nested-repo/` does not already exist:
@@ -65,12 +67,15 @@ git reset -- section_16_git/examples/nested-repo
 
 A gitlink records the child commit ID, but the parent does not contain the child repository's objects or a URL from which to fetch them. A clone of the parent therefore cannot retrieve the nested repository's content from that pointer alone. Git's [submodule overview](https://git-scm.com/docs/gitsubmodules) describes the gitlink as the commit the superproject expects the submodule to be at.
 
-A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example with:
-```
+A proper submodule includes the gitlink and a `.gitmodules` entry with the submodule path and repository URL. Git can then fetch the pinned commit, for example when cloning:
+
+```sh
 git clone --recurse-submodules <parent-url>
 ```
-or, after cloning:
-```
+
+Or, after cloning, initialize and update the submodules with:
+
+```sh
 git submodule update --init --recursive
 ```
 
@@ -92,7 +97,7 @@ The optional path is the destination relative to the parent repository. Its fina
 
 > **Note:** Unless you specify a branch with `-b <branch>`, adding a submodule starts it at the tip of the remote's default branch (remote `HEAD`) available when Git clones it. The parent then pins that exact commit in its gitlink; later commits on the branch do not update the submodule automatically. See [`git submodule add`](https://git-scm.com/docs/git-submodule).
 
-> **Note:** In a submodule checkout, `<submodule-path>/.git` is a text file pointing to the submodule's Git directory, normally under the parent's `.git/modules/`. You can inspect it with `cat section_16_git/examples/git-demo-submodule/.git`. VS Code hides `.git` entries in the Explorer by default; to reveal the file, open Settings (`Code` → `Preferences` → `Settings` on macOS), search for `files.exclude`, and remove or disable the `**/.git` pattern. This only changes whether the entry is shown in the Explorer.
+> **Note:** In a submodule checkout, `<submodule-path>/.git` is a text file pointing to the submodule's Git directory, normally under the parent's `.git/modules/`. You can inspect it with `cat section_16_git/examples/git-demo-submodule/.git`. VS Code hides `.git` entries in the Explorer by default; to reveal the file, open Settings, search for `files.exclude`, and remove or disable the `**/.git` pattern. This only changes whether the entry is shown in the Explorer.
 
 Check the parent repository's status with:
 
@@ -112,11 +117,17 @@ To inspect the gitlink and commit ID recorded in the parent index, run:
 git ls-files --stage -- section_16_git/examples/git-demo-submodule
 ```
 
-The output includes mode `160000` and the commit ID currently recorded in the parent index. If a different submodule commit is staged, that is the pin the next parent commit will record. Compare it with the pin in the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`; see the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
+The output includes mode `160000` and the commit ID currently recorded in the parent index: the pin the next parent commit will record. When updating an existing submodule, compare a staged pin with the current parent commit using `git ls-tree HEAD -- section_16_git/examples/git-demo-submodule`. A newly added submodule has no entry in `HEAD` yet. See the [command reference](git-ls-files-and-tree.md) for how to read both outputs.
+
+Commit the staged submodule addition before continuing:
+
+```sh
+git commit -m "Add Git demo submodule"
+```
 
 ## Push a parent commit that points to an unpublished submodule commit
 
-This demo shows that the parent repository can record and publish a submodule commit that has not been pushed to the submodule's remote. Use temporary branches in both repositories so the demo does not change either `main` / `master` branch. Run the commands from the root of `web-dev-fun`.
+This demo shows that the parent repository can record and publish a submodule commit that has not been pushed to the submodule's remote. Use temporary branches in both repositories so the demo leaves `web-dev-fun`'s `master` branch and `git-demo-submodule`'s `main` branch untouched. Run the commands from the root of `web-dev-fun`.
 
 Create a temporary branch in the parent, then a separate branch in the submodule:
 
@@ -141,9 +152,9 @@ git commit -m "Point submodule at unpublished commit"
 git push --no-recurse-submodules -u origin unpublished-submodule-commit
 ```
 
-By default, `git push` does not recurse into submodules. Setting `push.recurseSubmodules=on-demand` makes Git try to push needed submodule commits first; `check` instead aborts if a needed commit is unavailable from a submodule remote. This demo uses `--no-recurse-submodules` to override such a setting and keep the child commit unpublished. See Git's [`git push` documentation](https://git-scm.com/docs/git-push) for these options.
+By default, `git push` does not recurse into submodules. Setting `push.recurseSubmodules=on-demand` makes Git try to push needed submodule commits first; `check` instead aborts if a needed commit is unavailable from a submodule remote. If `push.recurseSubmodules` is unset, `submodule.recurse=true` also makes a push use `on-demand`. This demo uses `--no-recurse-submodules` to override those settings and keep the child commit unpublished. See Git's [`git push` documentation](https://git-scm.com/docs/git-push) for these options.
 
-The parent commit is now on GitHub, and its gitlink points to the new submodule commit. Follow the submodule commit link in the parent repository: because that child commit was not pushed, GitHub cannot find it in the submodule repository and shows it as unavailable. A clone of this parent branch also cannot fetch the pinned submodule commit.
+The parent commit is now on GitHub, and its gitlink points to the new submodule commit. Follow the submodule commit link in the parent repository: because that child commit was not pushed, GitHub cannot find it in the submodule repository and shows it as unavailable. If someone clones this parent branch and initializes the submodule, Git cannot fetch the pinned commit from the submodule remote.
 
 To clean up after the demo, switch back to the parent branch you started from, remove the temporary parent branch from GitHub, and restore the submodule to the commit recorded there:
 
