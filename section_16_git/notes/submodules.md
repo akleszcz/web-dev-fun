@@ -121,8 +121,8 @@ This demo shows that the parent repository can record and publish a submodule co
 Create a temporary branch in the parent, then a separate branch in the submodule:
 
 ```sh
-git switch -c demo/unpublished-submodule-commit
-git -C section_16_git/examples/git-demo-submodule switch -c demo/unpublished-commit
+git switch -c unpublished-submodule-commit
+git -C section_16_git/examples/git-demo-submodule switch -c unpublished-commit
 ```
 
 Make a small edit in the submodule and commit it there. For example:
@@ -138,7 +138,7 @@ Do not push the submodule branch. Back in the parent, `git status --short` shoul
 ```sh
 git add section_16_git/examples/git-demo-submodule
 git commit -m "Point submodule at unpublished commit"
-git push --no-recurse-submodules -u origin demo/unpublished-submodule-commit
+git push --no-recurse-submodules -u origin unpublished-submodule-commit
 ```
 
 The parent commit is now on GitHub, and its gitlink points to the new submodule commit. Follow the submodule commit link in the parent repository: because that child commit was not pushed, GitHub cannot find it in the submodule repository and shows it as unavailable. A clone of this parent branch also cannot fetch the pinned submodule commit. The parent push does not publish child repository commits; Git's [`git push` documentation](https://git-scm.com/docs/git-push) describes `--no-recurse-submodules` and the alternatives for checking or pushing submodule commits.
@@ -147,15 +147,15 @@ Use a parent branch that is allowed to be pushed, and do not merge this demo bra
 
 ```sh
 git switch <original-parent-branch>
-git push origin --delete demo/unpublished-submodule-commit
+git push origin --delete unpublished-submodule-commit
 git submodule update --init -- section_16_git/examples/git-demo-submodule
 ```
 
 Optionally delete the local branches after returning the submodule to the parent's pinned commit:
 
 ```sh
-git branch -D demo/unpublished-submodule-commit
-git -C section_16_git/examples/git-demo-submodule branch -D demo/unpublished-commit
+git branch -D unpublished-submodule-commit
+git -C section_16_git/examples/git-demo-submodule branch -D unpublished-commit
 ```
 
 ## Remove a submodule and reset the demo
