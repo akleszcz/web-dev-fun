@@ -48,12 +48,31 @@ Two `-C` options have the same effect as `--find-copies-harder`. This can take m
 
 ## Demo outline
 
-The setup script will create a local repository with commits that rename and copy the component files. In the demo:
+From the root of `web-dev-fun`, use a POSIX-compatible shell to generate the local repository and enter it. On Windows, use Git Bash or WSL:
 
-1. Use `git log --follow` to trace the renamed component.
-2. Use `git show --name-status -M` on the rename commit, then compare it with `-M100%`.
-3. Use `-C` on a copy from a file changed in the same commit, then `-C -C` on a copy from an unchanged file.
+```sh
+./section_16_git/scripts/file-history/setup-demo.sh
+cd section_16_git/demos/file-history
+```
 
-The commit messages will identify the relevant commits; replace `<rename-commit>` and `<copy-commit>` above with their IDs.
+Trace the renamed component, then compare the default rename detection with an exact-match threshold:
+
+```sh
+git log --oneline --follow -- src/components/TeamMemberBadge.jsx
+git show --name-status -M rename-with-edit
+git show --name-status -M100% rename-with-edit
+```
+
+On the rename commit, default detection reports `R070` for `PersonBadge.jsx` → `TeamMemberBadge.jsx`. At `-M100%`, Git reports a deletion and an addition because the files are not identical.
+
+Compare copy detection when the source file changed in the same commit and when it did not:
+
+```sh
+git show --name-status -C copy-from-modified-source
+git show --name-status -C copy-from-unchanged-source
+git show --name-status -C -C copy-from-unchanged-source
+```
+
+The first copy is reported as `C060` from `TeamMemberBadge.jsx` to `ReviewerBadge.jsx`. The second remains an addition with one `-C`; repeating `-C` reports it as `C076` from `StatusPill.jsx` to `ReviewerStatusPill.jsx`. The setup script creates these tags so the commands do not depend on memorizing commit hashes.
 
 See the [`git log` documentation](https://git-scm.com/docs/git-log), [diff options](https://git-scm.com/docs/diff-options), and [`git mv` documentation](https://git-scm.com/docs/git-mv) for details.
