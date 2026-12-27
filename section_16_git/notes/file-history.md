@@ -48,7 +48,7 @@ Two `-C` options have the same effect as `--find-copies-harder`. This can take m
 
 ## Demo outline
 
-The planned template uses a few standalone JSX components; it does not need a React project or build step. Its setup script will create a local repository with commits that rename and copy those files. In the demo:
+The setup script will create a local repository with commits that rename and copy the component files. In the demo:
 
 1. Use `git log --follow` to trace the renamed component.
 2. Use `git show --name-status -M` on the rename commit, then compare it with `-M100%`.
