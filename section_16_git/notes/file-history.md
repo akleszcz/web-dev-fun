@@ -9,10 +9,10 @@ Each commit records a snapshot of paths and their contents; it does not store a 
 Use `--follow` with `git log` to see a file's history under its previous names:
 
 ```sh
-git log --follow -- src/components/TeamMemberBadge.jsx
+git log --follow -- <path-to-file>
 ```
 
-`--follow` works with one file path. Git uses rename detection to connect the current path to its previous name.
+`--follow` works with one file path; Git uses rename detection to connect it to its previous name.
 
 ## Rename detection and similarity
 
