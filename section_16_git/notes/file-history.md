@@ -28,7 +28,7 @@ The status output can show a rename such as `R070`; the number means Git inferre
 git show --name-status -M100% <rename-commit>
 ```
 
-Lowering the threshold, for example to `-M20%`, lets Git match files with more changes between them. If a pair falls below the chosen threshold, Git shows a deletion and an addition instead. The contents remain in their respective commits; Git simply did not connect the paths as a rename in that view.
+Lowering the threshold, for example to `-M20%`, lets Git match files with more changes between them. If a pair falls below the chosen threshold, Git shows a deletion and an addition instead; this affects the displayed comparison, not the commits themselves.
 
 ## Copy detection
 
