@@ -22,7 +22,7 @@ git log --follow -- src/components/TeamMemberBadge.jsx
 git show --name-status -M <rename-commit>
 ```
 
-The status output can show a rename such as `R099`, meaning Git inferred a rename with a 99% similarity score. The default similarity threshold is 50%. A higher threshold is stricter; `-M100%` requires an exact match:
+The status output can show a rename such as `R070`; the number means Git inferred a rename with 70% similarity. The default similarity threshold is 50%. A higher threshold is stricter; `-M100%` requires an exact match:
 
 ```sh
 git show --name-status -M100% <rename-commit>
@@ -44,7 +44,7 @@ By default, Git looks for copies from files that were also modified in that comm
 git show --name-status -C -C <copy-commit>
 ```
 
-Two `-C` options have the same effect as `--find-copies-harder`. This can take more work in a large repository because Git considers more possible source files. A status such as `C096` means Git inferred a copy with 96% similarity.
+Two `-C` options have the same effect as `--find-copies-harder`. This can take more work in a large repository because Git considers more possible source files. A status such as `C076` means Git inferred a copy with 76% similarity.
 
 ## Demo outline
 
