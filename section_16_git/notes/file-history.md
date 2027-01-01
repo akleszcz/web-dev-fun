@@ -55,7 +55,7 @@ From the root of `web-dev-fun`, use a POSIX-compatible shell to generate the loc
 cd section_16_git/demos/file-history
 ```
 
-Trace the renamed component, then compare the default rename detection with an exact-match threshold:
+Use `git log --follow` to show the component's history under both names, then compare default rename detection with an exact-match threshold:
 
 ```sh
 git log --oneline --follow -- src/components/TeamMemberBadge.jsx
