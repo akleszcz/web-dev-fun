@@ -16,7 +16,7 @@ git log --follow -- src/components/TeamMemberBadge.jsx
 
 ## Rename detection and similarity
 
-Use `-M` to detect renames when showing a commit:
+`--name-status` lists changed paths with status letters such as `A` (added), `M` (modified), and `D` (deleted), instead of showing the changed lines. It controls the output format; `-M` and `-C` control whether Git detects renames and copies.
 
 ```sh
 git show --name-status -M <rename-commit>
