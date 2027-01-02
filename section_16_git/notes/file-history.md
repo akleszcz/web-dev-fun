@@ -6,13 +6,19 @@ Each commit records a snapshot of paths and their contents; it does not store a 
 
 ## Follow a file across a rename
 
-Use `--follow` with `git log` to see a file's history under its previous names:
+`git log -- <path-to-file>` shows commits affecting that path:
+
+```sh
+git log -- <path-to-file>
+```
+
+By default, this path-limited history does not continue into earlier filenames. Add `--follow` to ask Git to detect renames and continue the file's history under its previous names:
 
 ```sh
 git log --follow -- <path-to-file>
 ```
 
-`--follow` works with one file path; Git uses rename detection to connect it to its previous name.
+`--follow` works with one file path.
 
 ## Rename detection and similarity
 
