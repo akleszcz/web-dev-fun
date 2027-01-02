@@ -22,7 +22,7 @@ git log --follow -- <path-to-file>
 
 ## Rename detection and similarity
 
-To inspect a commit's file changes without the patch text, use `--name-status`. It lists paths with status letters such as `A` (added), `M` (modified), and `D` (deleted). Add `-M` to have Git identify similar deleted and added paths as a rename:
+`git show` normally prints a patch: a line-by-line diff showing removed and added lines with surrounding context. Add `--name-status` to suppress the patch and show only which paths changed and how, using status letters such as `A` (added), `M` (modified), and `D` (deleted). Add `-M` to have Git report similar deleted and added paths as a rename:
 
 ```sh
 git show --name-status -M <rename-commit>
