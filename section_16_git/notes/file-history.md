@@ -64,6 +64,8 @@ From the root of `web-dev-fun`, use a POSIX-compatible shell to generate the loc
 cd section_16_git/demos/file-history
 ```
 
+### Detecting renames
+
 Use `git log --follow` to show the component's history under both names. Then compare Git's default rename detection with an exact-match threshold:
 
 ```sh
@@ -73,6 +75,8 @@ git show --name-status -M100% rename-with-edit
 ```
 
 On the rename commit, default detection reports `R070` for `PersonBadge.jsx` → `TeamMemberBadge.jsx`. At `-M100%`, Git reports a deletion and an addition because the files are not identical.
+
+### Detecting copies
 
 Compare copy detection when the source file changed in the same commit and when it did not:
 
