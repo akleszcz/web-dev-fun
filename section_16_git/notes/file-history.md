@@ -22,19 +22,18 @@ git log --follow -- <path-to-file>
 
 ## Rename detection and similarity
 
-`git show` normally prints a patch: a line-by-line diff showing removed and added lines with surrounding context. Add `--name-status` to suppress the patch and show only which paths changed and how, using status letters such as `A` (added), `M` (modified), and `D` (deleted). Add `-M` to have Git report similar deleted and added paths as a rename:
+`git show` normally prints a patch: a line-by-line diff showing removed and added lines with surrounding context. Add `--name-status` to suppress the patch and show only which paths changed and how, using status letters such as `A` (added), `M` (modified), and `D` (deleted). Rename detection is enabled by default for `git show`, unless configuration disables it. Use `--no-renames` to turn it off or `-M` to enable it explicitly. The default similarity threshold is 50%; attach a percentage to `-M` to choose another threshold:
 
 ```sh
+git show --name-status --no-renames <rename-commit>
 git show --name-status -M <rename-commit>
 ```
 
-The status output can show a rename such as `R070`; the number means Git inferred a rename with 70% similarity. The default similarity threshold is 50%. To require an exact match, raise the threshold to 100%:
+The status output can show a rename such as `R070`; the number means Git inferred a rename with 70% similarity. A higher threshold is stricter; `-M100%` requires an exact match. A lower threshold is more permissive. If a pair falls below the chosen threshold, Git shows a deletion and an addition instead; this affects the displayed comparison, not the commits themselves.
 
 ```sh
 git show --name-status -M100% <rename-commit>
 ```
-
-Lowering the threshold, for example to `-M20%`, lets Git match files with more changes between them. If a pair falls below the chosen threshold, Git shows a deletion and an addition instead; this affects the displayed comparison, not the commits themselves.
 
 ## Copy detection
 
@@ -61,11 +60,11 @@ From the root of `web-dev-fun`, use a POSIX-compatible shell to generate the loc
 cd section_16_git/demos/file-history
 ```
 
-Use `git log --follow` to show the component's history under both names, then compare default rename detection with an exact-match threshold:
+Use `git log --follow` to show the component's history under both names. Then compare Git's default rename detection with an exact-match threshold:
 
 ```sh
 git log --oneline --follow -- src/components/TeamMemberBadge.jsx
-git show --name-status -M rename-with-edit
+git show --name-status rename-with-edit
 git show --name-status -M100% rename-with-edit
 ```
 
